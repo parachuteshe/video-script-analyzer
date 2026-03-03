@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>自媒体视频脚本拆解器</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="grid-overlay"></div>
+    </div>
+
+    <header class="header glass">
+      <div class="brand">
+        <span class="brand-icon">▶</span>
+        <span>视频脚本拆解器</span>
+      </div>
+      <nav class="tabs">
+        <button type="button" class="tab active" data-tab="script">脚本拆解</button>
+        <button type="button" class="tab" data-tab="trending">爆款视频</button>
+      </nav>
+    </header>
+
+    <main class="main">
+      <!-- Tab: 脚本拆解 -->
+      <section id="panel-script" class="panel active">
+        <div class="panel-head">
+          <h1>解析视频 / 播客</h1>
+          <p>粘贴小红书、YouTube、抖音、小宇宙等链接，解析为脚本内容并保存为卡片</p>
+        </div>
+
+        <div class="input-block glass">
+          <label>视频 / 播客 URL（支持多个，每行一个）</label>
+          <textarea id="url-input" rows="4" placeholder="https://www.youtube.com/watch?v=xxx&#10;https://www.xiaohongshu.com/explore/xxx"></textarea>
+          <div class="row">
+            <button type="button" id="parse-btn" class="btn-primary">解析</button>
+            <span id="parse-status" class="status"></span>
+          </div>
+        </div>
+
+        <div id="parse-results" class="results"></div>
+
+        <div class="saved-section">
+          <h2>已保存的脚本卡片</h2>
+          <div id="saved-cards" class="cards-grid"></div>
+        </div>
+      </section>
+
+      <!-- Tab: 爆款视频 -->
+      <section id="panel-trending" class="panel">
+        <div class="panel-head">
+          <h1>爆款视频</h1>
+          <p>今日各平台热门内容，按主题与行业分类，支持搜索</p>
+        </div>
+
+        <div class="filters glass">
+          <div class="filter-row">
+            <select id="filter-platform">
+              <option value="">全部平台</option>
+              <option value="xiaohongshu">小红书</option>
+              <option value="douyin">抖音</option>
+              <option value="youtube">YouTube</option>
+              <option value="xiaoyuzhou">小宇宙</option>
+            </select>
+            <select id="filter-theme">
+              <option value="">全部主题</option>
+            </select>
+            <select id="filter-industry">
+              <option value="">全部行业</option>
+            </select>
+            <input type="text" id="search-trending" placeholder="搜索标题、描述、主题…" />
+            <button type="button" id="apply-trending" class="btn-primary btn-sm">筛选</button>
+          </div>
+        </div>
+
+        <div id="trending-list" class="trending-grid"></div>
+      </section>
+    </main>
+
+    <!-- 脚本卡片详情 / 编辑 弹窗 -->
+    <div id="modal" class="modal hidden">
+      <div class="modal-backdrop"></div>
+      <div class="modal-box glass">
+        <div class="modal-head">
+          <h2 id="modal-title">脚本详情</h2>
+          <button type="button" class="modal-close" aria-label="关闭">×</button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+        <div class="modal-footer">
+          <button type="button" id="modal-download" class="btn-ghost">下载</button>
+          <button type="button" id="modal-edit" class="btn-ghost">编辑</button>
+          <button type="button" id="modal-save" class="btn-primary">保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

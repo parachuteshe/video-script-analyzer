@@ -1,0 +1,16 @@
+{
+  "name": "video-script-analyzer",
+  "version": "1.0.0",
+  "description": "自媒体视频脚本拆解器 - 解析多平台视频/播客为脚本卡片，支持爆款发现",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.1",
+    "youtube-transcript": "^1.2.1"
+  }
+}
